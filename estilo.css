@@ -87,3 +87,70 @@ table.units th,table.units td{border-bottom:1px solid rgba(20,40,25,.10);padding
 .against{font-size:12px;color:#7a6a4a}
 .empty{font-size:14px;color:#43514a}
 footer{font-size:12px;color:#5a6a60;text-align:center;margin-top:26px}
+/* --- Capa interactiva: réplica de los efectos de la página de Luis ---
+   Degradado sutil con brillo, barrido de luz al hover/toque, leve
+   levantamiento, hundimiento al presionar y estado "encendido" ámbar
+   con resplandor. Duraciones aprobadas por Luis: 600 ms hover/toque,
+   barrido 700 ms, chips +/− 550 ms. Sin animaciones continuas. */
+details.sec>summary,details.team>summary,details.cat>summary,details.sub>summary{
+ display:flex;align-items:center;justify-content:space-between;gap:10px}
+.pm{flex:none;position:relative;z-index:2;display:inline-flex;align-items:center;justify-content:center;
+ width:22px;height:22px;border-radius:999px;border:1px solid rgba(20,40,25,.25);
+ font-weight:800;font-size:15px;line-height:1;color:#43514a;background:rgba(255,255,255,.9);
+ transition:background-color 550ms ease,color 550ms ease,transform 550ms ease,border-color 550ms ease}
+.pm::after{content:"+"}
+details[open ]>summary .pm{background:#f0a500;color:#1a1405;border-color:#f0a500;transform:scale(1.12)}
+details[open ]>summary .pm::after{content:"−"}
+.wpill{background:rgba(255,255,255,.94);border:1px solid rgba(20,40,25,.18);border-radius:999px;
+ padding:8px 16px;font-weight:700;color:#17202a;font-family:inherit;font-size:15px;cursor:pointer}
+button.mitem{font-family:inherit;text-align:left;cursor:pointer;width:100%}
+#tpbtn{display:block;width:100%;margin-top:26px;background:rgba(255,255,255,.94);
+ border:1px solid rgba(20,40,25,.18);border-radius:14px;padding:14px 16px;font-family:inherit;
+ font-weight:800;font-size:18px;text-transform:uppercase;letter-spacing:.03em;color:#17202a;
+ cursor:pointer;text-align:center}
+#tpwrap{margin-top:10px}
+#tpwrap .toppicks{margin-top:0}
+#pickprompt{text-align:center;color:#43514a;font-size:15px;margin:24px 0}
+.menu[hidden],.gwrap[hidden],#tpwrap[hidden],#pickprompt[hidden]{display:none!important}
+.wpill,.mitem,.chipbtn,#tpbtn,details.sec>summary,details.team>summary,details.cat>summary,details.sub>summary{
+ position:relative;overflow:hidden;isolation:isolate;
+ background-image:linear-gradient(165deg,rgba(255,255,255,.65) 0%,transparent 42%,rgba(20,83,45,.07) 100%);
+ transition:transform 600ms ease,box-shadow 600ms ease,background-color 600ms ease,border-color 600ms ease}
+details.sec>summary{border-radius:999px}
+details.team>summary,details.cat>summary,details.sub>summary{border-radius:11px}
+.wpill::after,.mitem::after,.chipbtn::after,#tpbtn::after,
+details.sec>summary::after,details.team>summary::after,details.cat>summary::after,details.sub>summary::after{
+ content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+ background:linear-gradient(105deg,transparent 30%,rgba(240,165,0,.38) 42%,rgba(255,255,255,.85) 50%,rgba(240,165,0,.38) 58%,transparent 70%);
+ transform:translateX(-130%) skewX(-14deg);transition:transform 700ms ease}
+@media(hover:hover){
+ .wpill:hover,.mitem:hover,.chipbtn:hover,#tpbtn:hover,
+ details.sec>summary:hover,details.team>summary:hover,details.cat>summary:hover,details.sub>summary:hover{
+  transform:translateY(-1px) scale(1.015);
+  box-shadow:0 10px 24px -10px rgba(21,36,25,.22),0 0 0 1px rgba(240,165,0,.45)}
+ .wpill:hover::after,.mitem:hover::after,.chipbtn:hover::after,#tpbtn:hover::after,
+ details.sec>summary:hover::after,details.team>summary:hover::after,details.cat>summary:hover::after,details.sub>summary:hover::after{
+  transform:translateX(130%) skewX(-14deg)}
+ details>summary:hover .pm{background:#f0a500;color:#1a1405;border-color:#f0a500}
+}
+.wpill:active,.mitem:active,.chipbtn:active,#tpbtn:active,
+details.sec>summary:active,details.team>summary:active,details.cat>summary:active,details.sub>summary:active{
+ transform:translateY(0) scale(.985)}
+.wpill:active::after,.mitem:active::after,.chipbtn:active::after,#tpbtn:active::after,
+details.sec>summary:active::after,details.team>summary:active::after,details.cat>summary:active::after,details.sub>summary:active::after{
+ transform:translateX(130%) skewX(-14deg)}
+.wpill.on,.mitem.on,#tpbtn.on,details[open ]>summary{
+ background-image:linear-gradient(165deg,rgba(240,165,0,.26) 0%,rgba(240,165,0,.10) 48%,rgba(20,83,45,.10) 100%);
+ box-shadow:0 8px 20px -8px rgba(240,165,0,.45),inset 0 1px 0 rgba(255,255,255,.7)}
+@media (prefers-reduced-motion: reduce){
+ .wpill,.mitem,.chipbtn,#tpbtn,.pm,
+ details.sec>summary,details.team>summary,details.cat>summary,details.sub>summary,
+ .wpill::after,.mitem::after,.chipbtn::after,#tpbtn::after,
+ details.sec>summary::after,details.team>summary::after,details.cat>summary::after,details.sub>summary::after{
+  transition:none}
+ .wpill:hover,.mitem:hover,.chipbtn:hover,#tpbtn:hover,
+ details.sec>summary:hover,details.team>summary:hover,details.cat>summary:hover,details.sub>summary:hover,
+ .wpill:active,.mitem:active,.chipbtn:active,#tpbtn:active,
+ details.sec>summary:active,details.team>summary:active,details.cat>summary:active,details.sub>summary:active{
+  transform:none}
+}
